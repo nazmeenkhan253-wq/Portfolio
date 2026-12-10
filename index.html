@@ -42,6 +42,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.id{display:flex;flex-wrap:wrap;align-items:end;gap:20px clamp(20px,3vw,36px)}
+.photo{display:block;width:clamp(130px,16vw,200px);height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;background:var(--plane);border-bottom:6px solid var(--hi)}
 .name{font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.035em}
 .role{font-size:clamp(19px,2vw,23px);font-weight:500;margin-top:18px}
 .lede{color:var(--soft);max-width:62ch}
@@ -143,9 +145,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band">
 <div class="wrap">
 <div class="hero">
+<div class="id">
+<img class="photo" src="images/nazmeen-khan.jpg" width="1086" height="1448" alt="Portrait of Nazmeen Khan">
 <div>
 <h1 class="name">Nazmeen<br>Khan</h1>
 <p class="role">Growth &amp; Performance Marketing</p>
+</div>
 </div>
 <div>
 <p class="lede">Hands-on experience in digital marketing, paid advertising, campaign management, influencer marketing and customer acquisition. I plan and run performance-driven campaigns across Google Ads, Meta Ads and Amazon, focused on driving conversions, improving ROAS, optimising CAC and increasing brand visibility.</p>
