@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazmeen Khan portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a growth and performance marketing professional. Visitors read a profile, a career timeline of marketing roles, skills, channels, education and contact details. It is a clean white page with black type, grey planes and a single yellow highlight, led by a large chart of a daily sales lift. Similar to a resume website or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but calm and professional: a personal site a hiring manager trusts
+   IDEA a campaign results sheet: the career read as a report, the headline result drawn exactly
+   PICTURE the daily sales lift at The Veg Story, drawn as two range bars on one rupee scale
+   COLOUR white, black, concrete #d8d8d4 planes, safety yellow #ffe600 on the result only
+   TYPE Hanken Grotesk 700 display + Hanken Grotesk 400/500 text
+   LAYOUT laptop: name and profile top, chart full width below; phone: name, chart, profile, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b4b4ae);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#222220);--line:light-dark(#111111,#f1f1ee);--hi:#ffe600;--hiInk:#111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.plane{background:var(--plane2)}
+.dark{background:var(--ink);color:var(--bg)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--plane)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto;box-sizing:content-box}
+.mark{font-weight:700;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;color:var(--soft);font-weight:500;padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.name{font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.035em}
+.role{font-size:clamp(19px,2vw,23px);font-weight:500;margin-top:18px}
+.lede{color:var(--soft);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:600;text-decoration:none;border:2px solid var(--line);border-radius:0;font-size:16px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--hi);color:var(--hiInk);border-color:var(--hiInk)}
+
+/* result chart */
+.result{margin-top:clamp(32px,5vw,56px);background:var(--plane2);border-top:2px solid var(--line);padding:clamp(20px,3vw,36px)}
+.result-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:12px}
+.result-head h2{font-size:clamp(24px,3vw,34px);max-width:24ch}
+.result-head .src{color:var(--soft);font-size:14px}
+.fig{position:relative;min-height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:inherit;fill:var(--ink);font-size:14px}
+.fig .muted{fill:var(--soft)}
+.fig .big{font-size:22px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--line);padding:5px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+
+/* experience */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head p{color:var(--soft);max-width:60ch}
+.jobs{display:grid;gap:0;border-top:2px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 64px;padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid var(--plane)}
+.job .when{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.job .org{color:var(--soft);font-size:17px;margin-top:6px}
+.job .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{background:var(--plane);padding:3px 10px;font-size:13.5px;font-weight:500;white-space:nowrap}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.job li{position:relative;padding-left:22px}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--ink)}
+.job li.win{background:var(--hi);color:var(--hiInk);padding:10px 14px 10px 36px;font-weight:500}
+.job li.win::before{left:14px;top:1.25em;background:var(--hiInk)}
+
+/* skills */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.panel{background:var(--bg);border:1px solid var(--plane);padding:24px}
+.panel h3{margin-bottom:16px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.list li{padding:10px 0;border-top:1px solid var(--plane);display:flex;justify-content:space-between;gap:12px}
+.list li:first-child{border-top:0}
+.list .k{color:var(--soft);font-size:14px;white-space:nowrap}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.school{border-top:2px solid var(--line);padding-top:20px}
+.school .yrs{font-weight:600;font-variant-numeric:tabular-nums}
+.school h3{margin:10px 0 6px;font-size:24px}
+.school p{color:var(--soft)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px;align-items:start}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.contact p.lead{margin-top:16px;opacity:.75;max-width:40ch}
+.cards{display:grid;gap:0;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.cline{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.cline .lbl{opacity:.65;font-size:14px}
+.cline .val{font-weight:600;font-size:18px;overflow-wrap:anywhere;text-decoration:none}
+.copy{min-height:44px;min-width:72px;padding:0 14px;background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--bg) 50%,transparent);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.copy:hover{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--plane)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:900px){
+.hero,.sec-head,.contact{grid-template-columns:minmax(0,1fr)}
+.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3 .panel:last-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+.job{grid-template-columns:minmax(0,1fr)}
+.grid3,.edu{grid-template-columns:minmax(0,1fr)}
+.grid3 .panel:last-child{grid-column:auto}
+.cline{grid-template-columns:minmax(0,1fr) auto}
+.cline .lbl{grid-column:1/-1;margin-bottom:-8px}
+.links{gap:2px 14px;font-size:15px}
+.fig{min-height:290px}
+}
+@media(prefers-reduced-motion:no-preference){
+.bar{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+<a class="mark" href="#top">Nazmeen Khan</a>
+<div class="links">
+<a href="#work">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<main id="top">
+<section class="band">
+<div class="wrap">
+<div class="hero">
+<div>
+<h1 class="name">Nazmeen<br>Khan</h1>
+<p class="role">Growth &amp; Performance Marketing</p>
+</div>
+<div>
+<p class="lede">Hands-on experience in digital marketing, paid advertising, campaign management, influencer marketing and customer acquisition. I plan and run performance-driven campaigns across Google Ads, Meta Ads and Amazon, focused on driving conversions, improving ROAS, optimising CAC and increasing brand visibility.</p>
+<div class="cta">
+<a class="btn primary" href="#contact">Get in touch</a>
+<a class="btn" href="https://www.linkedin.com/in/nazmeen-khan-nk" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+</div>
+
+<div class="result" aria-labelledby="rh">
+<div class="result-head">
+<h2 id="rh">Average daily sales more than doubled at The Veg Story</h2>
+<p class="src">Targeted advertising campaigns, Growth Manager role, 2025–26</p>
+</div>
+<div class="fig" id="lift" role="img" aria-label="Average daily sales rose from 8,000 to 10,000 rupees to 20,000 to 25,000 rupees."></div>
+<div class="chips" aria-label="Channels">
+<span class="chip">Google Ads · Performance Max</span>
+<span class="chip">Meta Ads</span>
+<span class="chip">Amazon</span>
+<span class="chip">Zomato</span>
+<span class="chip">Swiggy</span>
+<span class="chip">Interakt</span>
+<span class="chip">Creator collaborations</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band plane" id="work">
+<div class="wrap">
+<div class="sec-head">
+<h2>Experience</h2>
+<p>From brand awareness and BTL activations to full-funnel paid media and hyperlocal food delivery growth.</p>
+</div>
+<div class="jobs" id="jobs"></div>
+</div>
+</section>
+
+<section class="band" id="skills">
+<div class="wrap">
+<div class="sec-head">
+<h2>Skills</h2>
+<p>Planning, launching and optimising campaigns end to end, and working with creators, design and content teams to get them there.</p>
+</div>
+<div class="grid3">
+<div class="panel">
+<h3>Performance marketing</h3>
+<ul class="list">
+<li>Google Ads</li>
+<li>Meta Ads</li>
+<li>Customer acquisition</li>
+<li>Campaign performance analysis</li>
+<li>A/B testing <span class="k">creatives, audiences</span></li>
+<li>Bidding &amp; audience targeting</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Growth &amp; partnerships</h3>
+<ul class="list">
+<li>Creator outreach</li>
+<li>Influencer marketing</li>
+<li>Hyperlocal marketing</li>
+<li>Social media &amp; email</li>
+<li>BTL &amp; event activations</li>
+</ul>
+</div>
+<div class="panel">
+<h3>People &amp; languages</h3>
+<ul class="list">
+<li>Leadership</li>
+<li>Negotiation</li>
+<li>Effective communication</li>
+<li>English <span class="k">language</span></li>
+<li>Hindi <span class="k">language</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band plane" id="education">
+<div class="wrap">
+<div class="sec-head">
+<h2>Education</h2>
+<p>Business and management training behind a commerce foundation.</p>
+</div>
+<div class="edu">
+<div class="school">
+<div class="yrs">2022 – 2024</div>
+<h3>Narayana Business School</h3>
+<p>Post Graduate Diploma in Management (PGDM)</p>
+</div>
+<div class="school">
+<div class="yrs">2020 – 2022</div>
+<h3>Mohanlal Sukhadia University</h3>
+<p>Bachelor of Commerce</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="contact">
+<div class="wrap contact">
+<div>
+<h2>Let’s grow something together</h2>
+<p class="lead">Open to growth and performance marketing roles and collaborations.</p>
+</div>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© <span id="yr"></span> Nazmeen Khan</span>
+<span>Electronic City Phase-1, Bengaluru</span>
+</div>
+</footer>
+
+<script>
+{
+const jobs=[
+{when:"Jun 2025 – Jun 2026",role:"Growth Manager",org:"The Veg Story",tags:["Google Ads PMax","Influencers","Zomato","Swiggy","Interakt"],pts:[
+"Planned and executed digital marketing campaigns using Google Ads (Performance Max) to drive customer acquisition, brand awareness and sales growth.",
+"Developed influencer marketing strategies, managed creator outreach, negotiated collaborations and coordinated campaigns to expand brand reach and audience engagement.",
+"Executed hyperlocal marketing campaigns and promotional strategies across Zomato and Swiggy to attract new customers, increase engagement and drive online sales.",
+"Optimised digital brand presence and customer engagement across Zomato, Swiggy and Interakt while monitoring sales performance to identify growth opportunities.",
+{win:"Drove a significant increase in restaurant footfall through targeted advertising, lifting average daily sales from ₹8,000–₹10,000 to ₹20,000–₹25,000."}]},
+{when:"Jun 2024 – May 2025",role:"Performance Marketing",org:"Akshayakalpa Organic",tags:["Meta Ads","Google Ads","Amazon","A/B testing"],pts:[
+"Planned, launched and managed performance marketing campaigns across Meta Ads, Google Ads and Amazon to drive app installs, registrations and sales.",
+"Developed and implemented bidding strategies, audience targeting and ad creative optimisation to improve campaign performance.",
+"Conducted A/B testing across ad formats, creatives, audiences and messaging to find high-performing combinations and maximise conversions.",
+"Monitored and optimised campaigns on key metrics, improving ROAS, reducing CAC and enhancing overall campaign efficiency.",
+"Analysed performance, prepared reports and worked with design and content teams on data-driven strategies and high-performing ad creatives."]},
+{when:"May 2023 – Jul 2023",role:"Marketing Intern",org:"Wero.fit",tags:["Social media","Email","BTL","Events"],pts:[
+"Supported digital marketing initiatives focused on brand awareness, audience engagement and customer acquisition.",
+"Executed social media and email marketing campaigns to strengthen online presence, increase reach and generate engagement.",
+"Assisted in planning and executing BTL campaigns, promotional events and flea market activations to enhance brand visibility.",
+"Conducted customer outreach and promotional activities to connect with potential customers and expand brand awareness."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job">
+<div><div class="when">${j.when}</div><h3 style="margin-top:10px">${j.role}</h3><div class="org">${j.org}</div>
+<div class="tags">${j.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+<ul>${j.pts.map(p=>typeof p==='string'?`<li>${p}</li>`:`<li class="win">${p.win}</li>`).join('')}</ul></article>`).join('');
+
+const contacts=[
+{lbl:"Email",val:"nazmeenkhan253@gmail.com",href:"mailto:nazmeenkhan253@gmail.com"},
+{lbl:"Phone",val:"+91 86196 00324",href:"tel:+918619600324",copy:"8619600324"},
+{lbl:"LinkedIn",val:"linkedin.com/in/nazmeen-khan-nk",href:"https://www.linkedin.com/in/nazmeen-khan-nk"},
+{lbl:"Based in",val:"Electronic City Phase-1, Bengaluru"}
+];
+document.getElementById('cards').innerHTML=contacts.map((c,i)=>`<div class="cline"><span class="lbl">${c.lbl}</span>
+${c.href?`<a class="val" href="${c.href}"${c.href.startsWith('http')?' target="_blank" rel="noopener"':''}>${c.val}</a>`:`<span class="val">${c.val}</span>`}
+${c.href?`<button class="copy" type="button" data-i="${i}">Copy</button>`:'<span></span>'}</div>`).join('');
+document.getElementById('cards').addEventListener('click',async e=>{
+const b=e.target.closest('.copy');if(!b)return;const c=contacts[+b.dataset.i];
+const t=c.copy||(c.href.startsWith('http')?c.href:c.val);
+try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(err){b.textContent='Select it'}
+setTimeout(()=>{b.textContent='Copy'},1600);
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+const box=document.getElementById('lift');box.appendChild(s);
+const rows=[{lab:"Before",lo:8000,hi:10000,hl:false},{lab:"After campaigns",lo:20000,hi:25000,hl:true}];
+const fmt=v=>'₹'+(v/1000)+'k';
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const narrow=W<520,L=narrow?0:150,R=narrow?8:24,top=narrow?8:16,axisH=34;
+const max=30000,x=v=>L+(W-L-R)*v/max;
+const rowH=(H-top-axisH)/rows.length,barH=Math.min(56,rowH*.42);
+let g='';
+for(let v=0;v<=max;v+=narrow?10000:5000){g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H-axisH}" stroke="var(--plane)" stroke-width="1"/>`;
+g+=`<text x="${x(v)}" y="${H-axisH+22}" text-anchor="middle" class="muted">${v?fmt(v):'₹0'}</text>`}
+g+=`<line x1="${L}" x2="${W-R}" y1="${H-axisH}" y2="${H-axisH}" stroke="var(--line)" stroke-width="2"/>`;
+rows.forEach((r,i)=>{
+const cy=top+rowH*i+rowH/2+(narrow?10:0),y=cy-barH/2;
+if(narrow)g+=`<text x="0" y="${y-10}" font-weight="600">${r.lab}</text>`;
+else g+=`<text x="0" y="${cy+5}" font-weight="600">${r.lab}</text>`;
+g+=`<rect x="${x(0)}" y="${y}" width="${x(r.lo)-x(0)}" height="${barH}" fill="${r.hl?'var(--ink)':'var(--plane)'}"/>`;
+g+=`<rect x="${x(r.lo)}" y="${y}" width="${x(r.hi)-x(r.lo)}" height="${barH}" fill="${r.hl?'#ffe600':'var(--soft)'}" ${r.hl?'stroke="var(--ink)" stroke-width="2"':''}/>`;
+const lx=x(r.hi)+10,fits=lx+130<W;
+const txt=`${fmt(r.lo)}–${fmt(r.hi)} a day`;
+if(narrow)g+=`<text x="${W-R}" y="${y-10}" text-anchor="end" class="big" style="font-size:17px">${txt}</text>`;
+else if(fits)g+=`<text x="${lx}" y="${cy+7}" class="big">${txt}</text>`;
+else g+=`<text x="${x(r.hi)}" y="${y-10}" text-anchor="end" class="big">${txt}</text>`;
+});
+s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
